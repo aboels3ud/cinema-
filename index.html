@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="CineFlix - Premium Movie & Series Streaming Platform. Watch the latest movies, series, anime, and more.">
+    <meta name="keywords" content="movies, series, streaming, anime, netflix, marvel, dc, arabic movies, turkish series">
+    <title>CineFlix - Premium Streaming Platform</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="en">
+    <!-- Loading Screen -->
+    <div id="loading-screen">
+        <div class="loader-logo">CINEFLIX</div>
+        <div class="loader-bar"><div class="loader-bar-inner"></div></div>
+    </div>
+
+    <!-- Navbar -->
+    <nav id="navbar">
+        <button class="menu-toggle" id="menuToggle" aria-label="Menu"><i class="fas fa-bars"></i></button>
+        <a class="nav-logo" href="#" onclick="navigateTo('home')"><i class="fas fa-play-circle"></i> CineFlix</a>
+        <div class="nav-search">
+            <i class="fas fa-search"></i>
+            <input type="text" id="searchInput" placeholder="Search movies & series..." oninput="liveSearch(this.value)">
+        </div>
+        <div class="nav-actions">
+            <button class="lang-switch" id="langSwitch" onclick="toggleLanguage()">AR</button>
+            <button class="nav-btn" title="Notifications" onclick="showToast('No new notifications','')"><i class="fas fa-bell"></i><span class="badge">3</span></button>
+            <button class="nav-btn" title="Favorites" onclick="navigateTo('favorites')"><i class="fas fa-heart"></i></button>
+            <button class="nav-btn" id="userBtn" title="Account" onclick="openModal('loginModal')"><i class="fas fa-user-circle"></i></button>
+            <img class="nav-avatar" id="navAvatar" src="" alt="User" style="display:none;" onclick="navigateTo('profile')">
+        </div>
+    </nav>
+
+    <!-- Sidebar -->
+    <aside id="sidebar">
+        <div class="sidebar-section-title">Menu</div>
+        <button class="sidebar-link active" data-page="home" onclick="navigateTo('home')"><i class="fas fa-home"></i> Home</button>
+        <button class="sidebar-link" data-page="movies" onclick="navigateTo('movies')"><i class="fas fa-film"></i> Movies</button>
+        <button class="sidebar-link" data-page="series" onclick="navigateTo('series')"><i class="fas fa-tv"></i> Series</button>
+        <button class="sidebar-link" data-page="anime" onclick="navigateTo('anime')"><i class="fas fa-dragon"></i> Anime</button>
+        <button class="sidebar-link" data-page="trending" onclick="navigateTo('trending')"><i class="fas fa-fire"></i> Trending</button>
+        <div class="sidebar-section-title">Categories</div>
+        <button class="sidebar-link" data-page="arabic" onclick="navigateTo('arabic')"><span class="icon-emoji">🎬</span> Arabic Movies</button>
+        <button class="sidebar-link" data-page="foreign" onclick="navigateTo('foreign')"><span class="icon-emoji">🌍</span> Foreign Movies</button>
+        <button class="sidebar-link" data-page="turkish" onclick="navigateTo('turkish')"><span class="icon-emoji">🇹🇷</span> Turkish Series</button>
+        <button class="sidebar-link" data-page="ramadan" onclick="navigateTo('ramadan')"><span class="icon-emoji">🌙</span> Ramadan Series</button>
+        <button class="sidebar-link" data-page="netflix" onclick="navigateTo('netflix')"><span class="icon-emoji">🔴</span> Netflix</button>
+        <button class="sidebar-link" data-page="marvel" onclick="navigateTo('marvel')"><span class="icon-emoji">🦸</span> Marvel</button>
+        <button class="sidebar-link" data-page="dc" onclick="navigateTo('dc')"><span class="icon-emoji">🦇</span> DC</button>
+        <div class="sidebar-section-title">Library</div>
+        <button class="sidebar-link" data-page="favorites" onclick="navigateTo('favorites')"><i class="fas fa-heart"></i> Favorites</button>
+        <button class="sidebar-link" data-page="continue" onclick="navigateTo('continue')"><i class="fas fa-clock"></i> Continue Watching</button>
+        <button class="sidebar-link" data-page="settings" onclick="navigateTo('settings')"><i class="fas fa-cog"></i> Settings</button>
+    </aside>
+
+    <!-- Main Content -->
+    <main id="main-content">
+        <!-- Dynamic content rendered by JS -->
+        <div id="page-content"></div>
+    </main>
+
+    <!-- Footer -->
+    <footer id="footer">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>CineFlix</h4>
+                <a href="#">About Us</a><a href="#">Contact</a><a href="#">DMCA</a><a href="#">Privacy Policy</a>
+            </div>
+            <div class="footer-col">
+                <h4>Categories</h4>
+                <a href="#" onclick="navigateTo('movies')">Movies</a><a href="#" onclick="navigateTo('series')">Series</a><a href="#" onclick="navigateTo('anime')">Anime</a><a href="#" onclick="navigateTo('trending')">Trending</a>
+            </div>
+            <div class="footer-col">
+                <h4>Genres</h4>
+                <a href="#">Action</a><a href="#">Drama</a><a href="#">Comedy</a><a href="#">Horror</a>
+            </div>
+            <div class="footer-col">
+                <h4>Follow Us</h4>
+                <div class="footer-social">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-telegram-plane"></i></a>
+                    <a href="#"><i class="fab fa-discord"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">&copy; 2025 CineFlix. All rights reserved. Made with ❤️</div>
+    </footer>
+
+    <!-- Login Modal -->
+    <div class="modal-overlay" id="loginModal">
+        <div class="modal" style="max-width:420px;">
+            <button class="modal-close" onclick="closeModal('loginModal')"><i class="fas fa-times"></i></button>
+            <h2 style="text-align:center;margin-bottom:20px;">Welcome Back</h2>
+            <div style="display:flex;flex-direction:column;gap:14px;">
+                <input type="email" placeholder="Email" style="padding:12px 16px;border-radius:50px;border:1px solid rgba(255,255,255,0.2);background:rgba(255,255,255,0.05);color:#fff;font-family:inherit;">
+                <input type="password" placeholder="Password" style="padding:12px 16px;border-radius:50px;border:1px solid rgba(255,255,255,0.2);background:rgba(255,255,255,0.05);color:#fff;font-family:inherit;">
+                <button class="btn btn-primary" style="width:100%;justify-content:center;" onclick="handleLogin()">Sign In</button>
+                <p style="text-align:center;color:#888;font-size:0.85rem;">Don't have an account? <a href="#" style="color:var(--accent);" onclick="closeModal('loginModal');openModal('signupModal')">Sign Up</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Signup Modal -->
+    <div class="modal-overlay" id="signupModal">
+        <div class="modal" style="max-width:420px;">
+            <button class="modal-close" onclick="closeModal('signupModal')"><i class="fas fa-times"></i></button>
+            <h2 style="text-align:center;margin-bottom:20px;">Create Account</h2>
+            <div style="display:flex;flex-direction:column;gap:14px;">
+                <input type="text" placeholder="Username" style="padding:12px 16px;border-radius:50px;border:1px solid rgba(255,255,255,0.2);background:rgba(255,255,255,0.05);color:#fff;font-family:inherit;">
+                <input type="email" placeholder="Email" style="padding:12px 16px;border-radius:50px;border:1px solid rgba(255,255,255,0.2);background:rgba(255,255,255,0.05);color:#fff;font-family:inherit;">
+                <input type="password" placeholder="Password" style="padding:12px 16px;border-radius:50px;border:1px solid rgba(255,255,255,0.2);background:rgba(255,255,255,0.05);color:#fff;font-family:inherit;">
+                <button class="btn btn-primary" style="width:100%;justify-content:center;" onclick="handleSignup()">Sign Up</button>
+                <p style="text-align:center;color:#888;font-size:0.85rem;">Already have an account? <a href="#" style="color:var(--accent);" onclick="closeModal('signupModal');openModal('loginModal')">Sign In</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Watch/Player Modal -->
+    <div class="modal-overlay" id="playerModal">
+        <div class="modal player-modal">
+            <button class="modal-close" onclick="closeModal('playerModal');stopVideo();"><i class="fas fa-times"></i></button>
+            <div class="player-container" id="playerContainer">
+                <div class="player-placeholder" id="playerPlaceholder">
+                    <i class="fas fa-play-circle"></i>
+                    <p style="font-size:1.2rem;font-weight:600;">Select a server to start watching</p>
+                </div>
+                <video id="videoPlayer" controls style="display:none;width:100%;height:100%;" poster="">
+                    <source src="" type="video/mp4">
+                </video>
+            </div>
+            <div class="player-controls" style="margin-top:14px;">
+                <span style="font-weight:700;" id="playerTitle">Movie Title</span>
+                <div class="server-list" id="serverList">
+                    <button class="server-btn active" data-server="1">Server 1</button>
+                    <button class="server-btn" data-server="2">Server 2</button>
+                    <button class="server-btn" data-server="3">Server 3</button>
+                </div>
+                <button class="btn btn-sm btn-glass" onclick="toggleFullscreen()"><i class="fas fa-expand"></i> Cinema Mode</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Details Modal -->
+    <div class="modal-overlay" id="detailsModal">
+        <div class="modal" id="detailsContent"></div>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toastContainer"></div>
+<script src="script.js"></script>
+   </body>
+</html>
